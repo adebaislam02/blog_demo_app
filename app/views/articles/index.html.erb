@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="header">
+    <h1>Blog Articles</h1>
+    <%= link_to "Write New Article", new_article_path, class: "btn btn-primary" %>
+  </div>
+
+  <div class="articles-list">
+    <% if @articles.any? %>
+      <% @articles.each do |article| %>
+        <div class="article-card">
+          <h2><%= link_to article.title, article %></h2>
+          <div class="article-meta">
+            <span class="author">By <%= article.author %></span>
+            <span class="status <%= article.published ? 'published' : 'draft' %>">
+              <%= article.status %>
+            </span>
+            <span class="date"><%= article.created_at.strftime("%B %d, %Y") %></span>
+          </div>
+          <p class="article-excerpt"><%= truncate(article.body, length: 150) %></p>
+          <div class="article-actions">
+            <%= link_to "Read More", article, class: "btn btn-secondary" %>
+            <%= link_to "Edit", edit_article_path(article), class: "btn btn-secondary" %>
+            <%= link_to "Delete", article, method: :delete,
+                        data: { confirm: "Are you sure?" }, class: "btn btn-danger" %>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="empty-state">No articles yet. Create your first article!</p>
+    <% end %>
+  </div>
+</div>
